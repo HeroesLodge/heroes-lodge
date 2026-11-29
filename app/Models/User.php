@@ -3,6 +3,8 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Enums\UserRole;
+use App\Enums\UserViewMode;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -27,6 +29,25 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'role' => UserRole::class,
+            'can_gm' => 'boolean',
+            'view_mode' => UserViewMode::class,
         ];
+    }
+
+    public function canHostCampaigns(): bool
+    {
+        return $this->role->isStaff() || $this->can_gm;
+    }
+
+    public function showsGmTools(): bool
+    {
+        return $this->canHostCampaigns()
+            && in_array($this->view_mode, [UserViewMode::Gm, UserViewMode::Both], true);
+    }
+
+    public function showsPlayerTools(): bool
+    {
+        return in_array($this->view_mode, [UserViewMode::Player, UserViewMode::Both], true);
     }
 }
