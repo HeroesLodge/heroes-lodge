@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('lat')->nullable();
             $table->string('lon')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

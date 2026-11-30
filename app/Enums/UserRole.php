@@ -5,8 +5,8 @@ namespace App\Enums;
 enum UserRole : string
 {
     case Dev = 'dev';
-    case Admin = 'admin';
     case Head = 'head';
+    case Admin = 'admin';
     case User = 'user';
 
     public function isStaff(): bool
