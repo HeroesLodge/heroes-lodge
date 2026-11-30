@@ -11,21 +11,22 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('campaign_character', function (Blueprint $table) {
+        Schema::create('campaign_characters', function (Blueprint $table) {
             $table->id();
             $table->foreignId('campaign_id')->constrained('campaigns')->cascadeOnDelete();
-            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
-            $table->foreignId('character_id')->constrained('characters')->cascadeOnDelete();
+            $table->foreignId('campaign_membership_id')->nullable()->constrained('campaign_memberships')->nullOnDelete();
+            $table->foreignId('character_id')->nullable()->constrained('characters')->nullOnDelete();
 
-            $table->string('name');
             $table->json('current_data')->nullable(); // Level, gold, XP, HP, current stats
-            $table->enum('status', ['active', 'benched', 'retired', 'deceased'])->default('active');
+            $table->string('status')->default('active');
+            $table->json('visibility')->nullable();
             $table->timestamp('activated_at')->nullable();
             $table->timestamp('benched_at')->nullable();
             $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['campaign_id', 'status']);
-            $table->index(['campaign_id', 'user_id']);
+            $table->unique(['campaign_id', 'character_id']);
         });
     }
 
@@ -34,6 +35,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('campaign_character');
+        Schema::dropIfExists('campaign_characters');
     }
 };

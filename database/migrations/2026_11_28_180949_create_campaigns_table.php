@@ -14,13 +14,15 @@ return new class extends Migration
         Schema::create('campaigns', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->integer('max_participants'); // Soft cap (GM can exceed)
+            $table->unsignedInteger('max_participants'); // Soft cap (GM can exceed)
             $table->text('description')->nullable();
-            $table->enum('join_mode', ['open', 'first_come_first_serve', 'application'])->default('application');
-            $table->enum('recruitment_status', ['open', 'waitlist_only', 'closed'])->default('open');
-            $table->enum('status', ['preparation','active', 'hiatus', 'completed', 'stopped'])->default('preparation');
+            $table->string('join_mode')->default('application');
+            $table->string('recruitment_status')->default('open');
+            $table->string('status')->default('preparation');
             $table->json('settings')->nullable(); // House rules & campaign preferences
+            $table->json('campaign_visibility_settings')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

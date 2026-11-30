@@ -11,25 +11,20 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('campaign_user', function (Blueprint $table) {
+        Schema::create('campaign_memberships', function (Blueprint $table) {
             $table->id();
             $table->foreignId('campaign_id')->constrained('campaigns')->cascadeOnDelete();
-            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
-            $table->enum('role', ['gm', 'player', 'spectator'])->default('player');
-            $table->enum('status', [
-                'invited',
-                'pending',
-                'waitlisted',
-                'active',
-                'declined',
-                'left',
-                'kicked',
-            ])->default('pending');
+            $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->string("guest_name")->nullable();
+            $table->string('participant_type')->default('account');
+            $table->string('role')->default('player');
+            $table->string('status')->default('pending');
             $table->text('application_note')->nullable();
             $table->foreignId('reviewed_by')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamp('applied_at')->nullable();
             $table->timestamp('reviewed_at')->nullable();
             $table->timestamps();
+            $table->softDeletes();
 
             $table->unique(['user_id', 'campaign_id']);
             $table->index(['campaign_id', 'role', 'status', 'applied_at']);
@@ -42,6 +37,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('campaign_user');
+        Schema::dropIfExists('campaign_memberships');
     }
 };

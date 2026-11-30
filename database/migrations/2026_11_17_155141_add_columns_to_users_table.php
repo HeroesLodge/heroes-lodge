@@ -16,11 +16,12 @@ return new class extends Migration
         });
 
         Schema::table('users', function (Blueprint $table) {
-            $table->enum('role', ['dev', 'admin', 'head', 'user'])->default('user')->after('id');
+            $table->string('role')->default('user')->after('id');
             $table->boolean('can_gm')->default(false)->after('role');
-            $table->enum('view_mode', ['player', 'gm', 'both'])->default('both')->after('can_gm');
+            $table->string('view_mode')->default('both')->after('can_gm');
             $table->string('last_name')->after('first_name');
-            $table->string('username')->unique()->after('last_name');
+            $table->string('username')->unique()->nullable()->after('last_name');
+            $table->string('former_username')->nullable()->after('username');
             $table->boolean('mail_list')->default(false)->after('remember_token');
         });
     }
@@ -38,6 +39,7 @@ return new class extends Migration
                 'last_name',
                 'username',
                 'mail_list',
+                'former_username',
             ]);
         });
 

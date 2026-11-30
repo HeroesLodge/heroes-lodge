@@ -6,6 +6,8 @@ namespace App\Models;
 use App\Enums\UserRole;
 use App\Enums\UserViewMode;
 use Database\Factories\UserFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -17,7 +19,7 @@ use Illuminate\Notifications\Notifiable;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, softDeletes;
 
     /**
      * Get the attributes that should be cast.
@@ -32,6 +34,7 @@ class User extends Authenticatable
             'role' => UserRole::class,
             'can_gm' => 'boolean',
             'view_mode' => UserViewMode::class,
+            'mail_list' => 'boolean',
         ];
     }
 
@@ -50,4 +53,28 @@ class User extends Authenticatable
     {
         return in_array($this->view_mode, [UserViewMode::Player, UserViewMode::Both], true);
     }
+
+    public function characters(): HasMany
+    {
+        return $this->hasMany(Character::class, 'owner_id');
+    }
+
+    public function createdCharacters(): HasMany
+    {
+        return $this->hasMany(Character::class, 'creator_id');
+    }
+
+    public function campaignMemberships(): HasMany
+    {
+        return $this->hasMany(CampaignMembership::class);
+    }
+
+    public function reviewedMemberships(): HasMany
+    {
+        return $this->hasMany(
+            CampaignMembership::class,
+            'reviewed_by'
+        );
+    }
+
 }

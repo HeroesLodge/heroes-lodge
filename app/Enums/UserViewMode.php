@@ -7,5 +7,4 @@ enum UserViewMode : string
     case Player = 'player';
     case Gm = 'gm';
     case Both = 'both';
-
 }
