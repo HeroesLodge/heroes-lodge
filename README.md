@@ -339,4 +339,5 @@ Please avoid committing:
 
 Follow the existing project conventions and keep changes focused on the task you're working on.
 
+
 Thank you for contributing to Heroes Lodge!
