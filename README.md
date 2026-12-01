@@ -50,7 +50,7 @@ git clone https://github.com/FreyIsFound/heroes-lodge.git
 cd heroes-lodge
 ```
 
-Run the setup script:
+Run the setup script: 
 
 ```bash
 ./setup.sh
